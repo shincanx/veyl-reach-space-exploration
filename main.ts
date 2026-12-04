@@ -142,7 +142,6 @@ async function main() {
     files,
     screenshots: shots,
     repo_files: allFiles,
-    generated_at: new Date().toISOString(),
     generated_by: "main.ts (Node 22)",
   };
 
