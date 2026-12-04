@@ -1,0 +1,192 @@
+{
+  "game": "Veyl Reach — A Starfall Survey",
+  "bounty": "best-space-exploration-game-20261204-1200",
+  "competition": "Make the best space exploration game",
+  "prize_usd": 175,
+  "summary": "Pilot the survey ship SS Kestrel through the Veyl Reach star system. Chart all 10 sites — 7 planets and 3 anomalies — before the 12-minute mission clock runs out. Surveys pay Helium-3; fuel burns on thrust; Waystation Halcyon refuels and repairs for free; solar flares burn hull in open space (shelter in a planet's shadow); the asteroid belt damages hull on impact. Win at 10/10 sites; lose on hull breach, clock expiry, or being stranded without fuel.",
+  "ship": "SS Kestrel",
+  "star": "Auralis",
+  "station": "Waystation Halcyon (free refuel + repair)",
+  "sites": [
+    {
+      "name": "Cindral",
+      "he3": 14
+    },
+    {
+      "name": "Mirell",
+      "he3": 18
+    },
+    {
+      "name": "Tarsis",
+      "he3": 12
+    },
+    {
+      "name": "Veyl Prime",
+      "he3": 22
+    },
+    {
+      "name": "Kessho",
+      "he3": 16
+    },
+    {
+      "name": "Nimbara",
+      "he3": 26
+    },
+    {
+      "name": "Ostran",
+      "he3": 20
+    },
+    {
+      "name": "The Hollow Signal",
+      "he3": 30
+    },
+    {
+      "name": "Derelict Ark",
+      "he3": 34
+    },
+    {
+      "name": "Crystal Field",
+      "he3": 28
+    }
+  ],
+  "total_he3": 220,
+  "mission_clock_seconds": 720,
+  "controls": {
+    "W / Up": "thrust",
+    "A / D": "steer",
+    "S": "brake",
+    "Shift": "boost",
+    "Click empty space": "set course (autopilot)",
+    "Click planet / site": "target it and fly there",
+    "E / Space / SCAN button": "survey inside the dashed scan ring",
+    "P": "pause",
+    "M": "toggle sound",
+    "R": "restart mission / fly again"
+  },
+  "hazards": [
+    "Solar flare: hull burns in open space; shelter in a planet's shadow or docked",
+    "Asteroid belt between Kessho and Nimbara: impacts damage hull",
+    "Auralis corona: flying too close to the star burns hull",
+    "Fuel: thrust burns fuel; stranded with no fuel and no motion ends the mission"
+  ],
+  "tech": {
+    "runtime": "Static files under game/ — index.html + CSS + ES modules; no build step",
+    "art": "All art drawn on canvas at runtime (planets, rings, station, anomalies, ship, starfield)",
+    "sound": "All sound synthesized with WebAudio (thrust hum, scan sweeps, dock chime, flare alarm)",
+    "external_assets": "none — no images, fonts, audio files or network requests",
+    "playtest": "Headless Chromium (Playwright): 0 console errors, 0 failed requests, all requests local"
+  },
+  "files": [
+    {
+      "path": "game/index.html",
+      "bytes": 4154,
+      "sha256": "8c68372d28828de0e36b88ef61c6fd1faba26a91e839c680dcba37beebe977cf",
+      "lines": 94
+    },
+    {
+      "path": "game/style.css",
+      "bytes": 6709,
+      "sha256": "43aac7dcbb79164e01a5523e33fb65a5deda4eab8cc601907cb5bff9eb5e01cb",
+      "lines": 125
+    },
+    {
+      "path": "game/src/config.js",
+      "bytes": 3127,
+      "sha256": "94c9143ef59d5faea738918e4c49e4dc1c76e4106d2eb8b0c8a35841ec6d954b",
+      "lines": 66
+    },
+    {
+      "path": "game/src/random.js",
+      "bytes": 553,
+      "sha256": "143f72a4e80723e297b4eeb59122307ec57290bebcabc3512587da7bef77a6b5",
+      "lines": 21
+    },
+    {
+      "path": "game/src/world.js",
+      "bytes": 4533,
+      "sha256": "7510f2eefcc76521303524fd4cdaf55ffe4cd86fa2ec430f55da80701b1e516e",
+      "lines": 150
+    },
+    {
+      "path": "game/src/input.js",
+      "bytes": 2083,
+      "sha256": "97437d212493fc667c9c109ff71d80d235121ff8dc322967d4aba3fa69249521",
+      "lines": 69
+    },
+    {
+      "path": "game/src/audio.js",
+      "bytes": 4219,
+      "sha256": "c83213a4f76ebcf906ec405dcf229aebbe5bdf5411af964669d4caec9916a5fb",
+      "lines": 117
+    },
+    {
+      "path": "game/src/render.js",
+      "bytes": 13164,
+      "sha256": "4548aacd2937859a7f2d904001954cab1e3a7b8f8842d86ab39a2d8c5151602b",
+      "lines": 354
+    },
+    {
+      "path": "game/src/main.js",
+      "bytes": 19151,
+      "sha256": "5f3966a7b55a1075335d684db9581df3d77334b6369a40e8afa56ad7a5ad18c6",
+      "lines": 531
+    },
+    {
+      "path": "game/src/shots.js",
+      "bytes": 2666,
+      "sha256": "9faaf2ee903ca9428b56b16ebbeb52f9b86dfcc9627bd46483ee1a30c3f27b73",
+      "lines": 85
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/cover.jpg",
+      "caption": "SS Kestrel cruising toward ringed Veyl Prime, He-3 banked, discovery log filling.",
+      "bytes": 81187,
+      "sha256": "091cad61f55c6e9dbaa7e0c51f7438b90ceac81c40506ce06c43dc0de8b0ce1f"
+    },
+    {
+      "file": "screenshots/scan.jpg",
+      "caption": "Mid-scan survey beam on Mirell inside the dashed scan ring.",
+      "bytes": 63561,
+      "sha256": "d3c68e7611c756ebd1ee886764915f984739c325e24068f68647e3d932111907"
+    },
+    {
+      "file": "screenshots/start.jpg",
+      "caption": "Title screen over the Reach — Auralis and Waystation Halcyon.",
+      "bytes": 78838,
+      "sha256": "c0d689e7f72a01f9389ee0e22b6f5db84cf1d78e5a0c0f0da4bab83c75433239"
+    },
+    {
+      "file": "screenshots/end.jpg",
+      "caption": "Survey Complete — all 10 sites charted, final score.",
+      "bytes": 48685,
+      "sha256": "25473651805acf02589e97140b250a080c3031764e856816acf53258cf3d287d"
+    }
+  ],
+  "repo_files": [
+    ".makefun/freshness.json",
+    "LICENSE",
+    "README.md",
+    "game/index.html",
+    "game/src/audio.js",
+    "game/src/config.js",
+    "game/src/input.js",
+    "game/src/main.js",
+    "game/src/random.js",
+    "game/src/render.js",
+    "game/src/shots.js",
+    "game/src/world.js",
+    "game/style.css",
+    "main.ts",
+    "prompt.txt",
+    "screenshots/cover.jpg",
+    "screenshots/end.jpg",
+    "screenshots/scan.jpg",
+    "screenshots/start.jpg",
+    "serve.ts",
+    "vendor/makefun-game.ts"
+  ],
+  "generated_at": "2026-12-04T12:36:18.413Z",
+  "generated_by": "main.ts (Node 22)"
+}

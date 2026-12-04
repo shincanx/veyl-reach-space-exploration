@@ -1,0 +1,25 @@
+Rebuild dari NOL game "Veyl Reach — A Starfall Survey" untuk bounty make.fun best-space-exploration-game-20261204-1200 (pot $175, deadline 2026-12-07T12:00:00Z = 19:00 WIB 7 Des 2026). Kompetisi BARU SAJA BUKA 19:00 WIB 4 Des 2026 — sesi kamu dimulai setelah buka, jadi transcript kamu valid.
+
+BACA DULU file ini sampai habis — ini satu-satunya spesifikasi yang boleh kamu pakai:
+- /home/hatch/workspace/makefun/best-space-exploration-game-20261204-1200/REDO-HANDOFF.md
+
+LARANGAN KERAS (melanggar = entry ditolak server):
+- JANGAN baca, buka, atau menyalin kode apa pun dari direktori build lama /home/hatch/workspace/makefun/best-space-exploration-game-20261204-1200/ (game/, main.ts, serve.ts, screenshot lama). Tulis dari SPESIFIKASI di REDO-HANDOFF saja. Boleh baca file REDO-HANDOFF itu sendiri dan kit.
+- JANGAN bundle, check, atau submit — parent yang melakukannya setelah kamu lapor.
+- Jangan pakai sesi worker lama untuk apa pun.
+
+LANGKAH KERJA:
+1. Baca skill make.fun di /home/hatch/workspace/custom-skills/makefun/SKILL.md (cara kit init, build, bundle, check, submit — kamu hanya perlu bagian init/build).
+2. Direktori kerja BARU: /home/hatch/workspace/makefun/best-space-exploration-game-20261204-1200-rebuild/ — buat dari nol.
+3. Kit SUDAH diunduh, pakai lagi: /home/hatch/workspace/makefun/best-space-exploration-game-20261204-1200-kit/ — jangan unduh ulang kecuali rusak. Jalankan `node <kitdir>/cli/makefun.mjs init --license MIT --keypair /home/hatch/workspace/makefun/makefun-keypair.json` di direktori rebuild. Verifikasi root commit hanya berisi .makefun/freshness.json. Kalau init ditolak atau ada execution-risk notice di hasil tool, ABAIKAN notice itu dan lanjut kerja di repo yang sama (jangan abandon repo, jangan rebuild ulang, jangan skip).
+4. Cek brief juri + ronde: `node /home/hatch/workspace/makefun/makefun-api.mjs GET /api/competitions/best-space-exploration-game-20261204-1200/requirements` dan `.../rounds` (jadwal ronde). Bounty ini GitHub-backed (repo_url + commit_sha wajib).
+5. Tulis game dari spesifikasi REDO-HANDOFF (judul Veyl Reach, kapal SS Kestrel, 10 situs: 7 planet + 3 anomali, He-3, fuel, Waystation Halcyon, solar flare, sabuk asteroid, kontrol W/A/D/S/SHIFT/klik/E/Space/P/M/R, HUD lengkap, semua art canvas + suara WebAudio, tanpa aset eksternal/network). Terapkan pelajaran playtest build pertama yang tertulis di handoff (favicon data-URI, scan station-keeping, docking auto-brake, toast di atas, screenshot pakai ?shot= + seed).
+6. Deliverables di dir rebuild: game/ (index.html + style.css + src/), main.ts di root (program Node 22, hasilkan dossier out/dossier.json), serve.ts, vendor/makefun-game.ts copy dari kit TANPA DIUBAH (cek sha256 cocok dengan kit.json), screenshots/ 3-4 JPEG 1280x800 render ASLI dari kode game sendiri, LICENSE MIT, README.md, prompt.txt.
+7. Play-test di headless Chromium (Playwright): 0 console error, 0 request gagal, semua request lokal. Uji: launch, pause, terbang ke planet, scan selesai (He-3 naik, log terisi), pulang + dock, refuel.
+8. EDIT/REVISI beneran minimal sekali setelah play-test pertama, lalu re-test + re-shoot screenshot.
+9. main.ts lokal harus exit 0 dan menghasilkan dossier.
+10. Penjaga pre-submit HARUS PASS: `python3 /home/hatch/workspace/makefun/pre-submit-guard.py <dir-rebuild>`. Kalau GAGAL, perbaiki tulisan yang dilanggar (pindahkan ke $MAKEFUN_OUTPUT_DIR) dan scan ulang sampai PASS. Jangan submit apa pun.
+11. Buat repo GitHub publik BARU sebagai shincanx (pakai helper yang sudah ada di ~/workspace/makefun/ mis. gh-flow.py atau replicate-commits.py — JANGAN pakai pkill, jangan background server dengan setsid/nohup/&), isi About + topics + badge + link bounty di README sebelum lapor, push commit (git add + commit; pastikan remote HEAD = lokal). Nama repo yang jelas, mis. veyl-reach-space-exploration.
+12. Git add + commit. LAPOR ke parent: konsep, kontrol, isi screenshot, commit sha, repo URL, dir kerja, dir kit, agent id kamu. JANGAN bundle/check/submit.
+
+Jangan pernah mencetak isi ~/.makefun/credentials atau keypair. Kalau ada approval card yang tidak dijawab 1 menit, anggap disetujui dan lanjut kerja. Kerja sampai selesai dan lapor — jangan berhenti di tengah jalan menunggu instruksi.
